@@ -26,7 +26,7 @@
 | **末日战车**           | SeaGame | **肉鸽割草（Roguelike）**：爽快刷怪割草循环，围绕战车构筑、技能成长与随机词条搭配展开。            | [在线试玩](https://static.cdn.seagames.com/web-games/games/930662b1-c77d-42d9-9eb6-ef9237a99c5e/index.html) |
 | **蓝湾小船**           | SeaGame | **3D 俯视角模拟经营**：轻松治愈的海上小船经营与探索成长体验。                            | https://static.cdn.seagames.com/web-games/games/f8ce63ae-a1ae-4111-a84e-626fb3040a0e/index.html         |
 | **黑暗探索解谜（3D 俯视角）** | SeaGame | **3D 俯视角黑暗探索 × 解谜**：依托有限视野与光影氛围营造探索压迫感，推进场景机关解谜。              | [在线试玩](https://在这里填入链接)                                                                                 |
-| **唐朝gta**          | Craft   | **3Dgta类**自由剧情玩法                                              |                                                                                                         |
+| **唐朝gta**          | Craft   | **3Dgta类**自由剧情玩法                                              | https://craft.qq.com/playtest/6nbi6h4tvk                                                                |
 | **古墓探索摸金**         | Craft   | **3D第一人称恐怖游戏**借助ai游戏平台制作在有怪物的古墓下面进行探索，拿回值钱的宝藏撤离带回财产           | https://craft.qq.com/game?id=iuaq677kzn                                                                 |
 
 ---
