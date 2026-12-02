@@ -1,0 +1,24 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/FarmMapBuilder.gd" id="1_builder"]
+
+[node name="FarmMap" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_builder")
+map_size_tiles = Vector2i(45, 30)
+
+[node name="GroundLayer" type="Node2D" parent="."]
+z_index = -3
+
+[node name="WorldYSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="BoundaryWalls" type="Node2D" parent="."]
+
+[node name="Triggers" type="Node2D" parent="."]
+
+[node name="EastGate" type="Marker2D" parent="Triggers"]
+position = Vector2(682, 193)
+
+[node name="ForecastBoard" type="Marker2D" parent="Triggers"]
+position = Vector2(258, 152)

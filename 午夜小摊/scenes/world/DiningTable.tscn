@@ -1,0 +1,68 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/DiningTableArt.gd" id="1_art"]
+[ext_resource type="Script" path="res://scripts/world/SeatPoint.gd" id="2_seat"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_table"]
+size = Vector2(52, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stool"]
+size = Vector2(12, 6)
+
+[node name="DiningTable" type="Node2D" groups=["dining_table"]]
+texture_filter = 1
+y_sort_enabled = true
+metadata/table_id = 0
+
+[node name="Tabletop" type="StaticBody2D" parent="."]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tabletop"]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_table")
+
+[node name="PixelTable" type="Node2D" parent="Tabletop"]
+script = ExtResource("1_art")
+
+[node name="LeftStool" type="StaticBody2D" parent="."]
+position = Vector2(-36, -4)
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftStool"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_stool")
+
+[node name="PixelStool" type="Node2D" parent="LeftStool"]
+script = ExtResource("1_art")
+is_stool = true
+
+[node name="RightStool" type="StaticBody2D" parent="."]
+position = Vector2(36, -4)
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightStool"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_stool")
+
+[node name="PixelStool" type="Node2D" parent="RightStool"]
+script = ExtResource("1_art")
+is_stool = true
+
+[node name="SeatPoint" type="Marker2D" parent="." groups=["dining_seat"]]
+position = Vector2(0, -39)
+script = ExtResource("2_seat")
+
+[node name="DishAnchor" type="Marker2D" parent="SeatPoint"]
+position = Vector2(6, 17)
+
+[node name="ServePoint" type="Marker2D" parent="SeatPoint"]
+position = Vector2(0, 52)
+
+[node name="SeatStool" type="Node2D" parent="."]
+position = Vector2(0, -40)
+script = ExtResource("1_art")
+is_stool = true
+stool_color = Color(0.608, 0.447, 0.290, 1)

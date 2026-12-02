@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/IndoorCustomerNPC.gd" id="1_customer"]
+[ext_resource type="Script" path="res://scripts/world/GroundShadow.gd" id="2_shadow"]
+
+[node name="IndoorCustomerNPC" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_customer")
+
+[node name="GroundShadow" type="Node2D" parent="."]
+z_index = -1
+script = ExtResource("2_shadow")
+radii = Vector2i(7, 2)

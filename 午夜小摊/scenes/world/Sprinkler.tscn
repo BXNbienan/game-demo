@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/Sprinkler.gd" id="1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
+size = Vector2(10, 5)
+
+[node name="Sprinkler" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Foot" type="StaticBody2D" parent="."]
+position = Vector2(0, -2)
+collision_mask = 0
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Foot"]
+shape = SubResource("RectangleShape2D_foot")

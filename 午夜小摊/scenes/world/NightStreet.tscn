@@ -1,0 +1,66 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/NightStreetBuilder.gd" id="1_builder"]
+[ext_resource type="Script" path="res://scripts/world/neighborhood.gd" id="2_neighborhood"]
+[ext_resource type="Script" path="res://scripts/world/TownLandmark.gd" id="3_landmark"]
+
+[node name="NightStreet" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_builder")
+map_size_tiles = Vector2i(80, 40)
+
+[node name="GroundLayer" type="Node2D" parent="."]
+z_index = -3
+
+[node name="WorldYSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Neighborhood" type="Node2D" parent="WorldYSort"]
+y_sort_enabled = true
+script = ExtResource("2_neighborhood")
+
+[node name="TownLandmarks" type="Node2D" parent="WorldYSort"]
+y_sort_enabled = true
+
+[node name="WestGuide" type="Node2D" parent="WorldYSort/TownLandmarks"]
+position = Vector2(154, 284)
+script = ExtResource("3_landmark")
+inscription = "街巷图"
+message = "沿主街向东到戏台，折向南边的小巷就到河埠。"
+
+[node name="Storyteller" type="Node2D" parent="WorldYSort/TownLandmarks"]
+position = Vector2(920, 169)
+script = ExtResource("3_landmark")
+kind = 1
+solid_width = 0
+prompt_offset = Vector2(0, 21)
+prompt_caption = "[E] 听说书"
+message = "梁伯：“两座桥，一条河。今儿先讲东桥的故事。”"
+
+[node name="Gardener" type="Node2D" parent="WorldYSort/TownLandmarks"]
+position = Vector2(1112, 162)
+script = ExtResource("3_landmark")
+kind = 2
+solid_width = 10
+prompt_offset = Vector2(5, 13)
+prompt_caption = "[E] 聊两句"
+message = "桂婶：“过东桥往东走。闻着花香了吧？亭边的紫藤开啦！”"
+
+[node name="BridgeGuide" type="Node2D" parent="WorldYSort/TownLandmarks"]
+position = Vector2(981, 447)
+script = ExtResource("3_landmark")
+inscription = "双桥埠"
+message = "过桥往东是花园，沿南岸往西走，可从西桥绕回老街。"
+
+[node name="BoundaryWalls" type="Node2D" parent="."]
+
+[node name="Triggers" type="Node2D" parent="."]
+
+[node name="WestGate" type="Marker2D" parent="Triggers"]
+position = Vector2(86, 236)
+
+[node name="ForecastBoard" type="Marker2D" parent="Triggers"]
+position = Vector2(42, 251)
+
+[node name="ShopDoorMarker" type="Marker2D" parent="Triggers"]
+position = Vector2(597, 218)

@@ -1,0 +1,73 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/CookingActionPanel.gd" id="1_panel"]
+[ext_resource type="Script" path="res://scripts/ui/CookingStage.gd" id="2_stage"]
+[ext_resource type="PackedScene" path="res://scenes/ui/RedSealBadge.tscn" id="3_seal"]
+
+[node name="CookingActionPanel" type="Control"]
+z_index = 99
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -226.0
+offset_top = -84.0
+offset_right = 226.0
+offset_bottom = 62.0
+mouse_filter = 0
+script = ExtResource("1_panel")
+
+[node name="Stage" type="Node2D" parent="."]
+position = Vector2(169, 30)
+texture_filter = 1
+script = ExtResource("2_stage")
+
+[node name="Rig" type="Node2D" parent="Stage"]
+position = Vector2(136, 50)
+
+[node name="Cookware" type="Node2D" parent="Stage/Rig"]
+
+[node name="Ingredients" type="Node2D" parent="Stage/Rig"]
+visible = false
+
+[node name="Steam" type="CPUParticles2D" parent="Stage/Rig"]
+position = Vector2(0, -22)
+emitting = false
+amount = 28
+lifetime = 0.85
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(13, 1)
+direction = Vector2(0, -1)
+spread = 22.0
+gravity = Vector2(3, -6)
+initial_velocity_min = 19.0
+initial_velocity_max = 38.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+
+[node name="Product" type="Node2D" parent="Stage"]
+visible = false
+
+[node name="FloatingFeedback" type="Label" parent="Stage"]
+visible = false
+offset_left = 8.0
+offset_top = 20.0
+offset_right = 220.0
+offset_bottom = 37.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.165, 0.094, 0.051, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+
+[node name="PerfectSeal" parent="Stage" instance=ExtResource("3_seal")]
+visible = false
+offset_left = 229.0
+offset_top = 12.0
+offset_right = 255.0
+offset_bottom = 38.0
+seal_text = "完美"
+vertical = true

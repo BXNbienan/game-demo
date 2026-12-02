@@ -1,0 +1,44 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/InteractionPrompt.gd" id="1_prompt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_reach"]
+resource_local_to_scene = true
+radius = 26.0
+
+[node name="InteractionPrompt" type="Area2D"]
+z_index = 5
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_prompt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_reach")
+
+[node name="Capsule" type="PanelContainer" parent="."]
+visible = false
+mouse_filter = 2
+
+[node name="Content" type="HBoxContainer" parent="Capsule"]
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Key" type="PanelContainer" parent="Capsule/Content"]
+custom_minimum_size = Vector2(12, 12)
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="KeyLabel" type="Label" parent="Capsule/Content/Key"]
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.957, 0.878, 1)
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="Capsule/Content"]
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.965, 0.843, 0.557, 1)
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 1
+vertical_alignment = 1

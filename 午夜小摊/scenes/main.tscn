@@ -1,0 +1,217 @@
+[gd_scene load_steps=30 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/actors/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_ui.tscn" id="4_ui"]
+[ext_resource type="Script" path="res://scripts/world/world_view.gd" id="5_world"]
+[ext_resource type="Script" path="res://scripts/systems/farm_system.gd" id="6_farm"]
+[ext_resource type="Script" path="res://scripts/systems/cooking_system.gd" id="7_cooking"]
+[ext_resource type="Script" path="res://scripts/systems/market_system.gd" id="8_market"]
+[ext_resource type="Script" path="res://scripts/systems/service_system.gd" id="9_service"]
+[ext_resource type="Script" path="res://scripts/systems/street_system.gd" id="10_street"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="11_pause"]
+
+[ext_resource type="Script" path="res://scripts/world/neighborhood.gd" id="12_neighborhood"]
+[ext_resource type="Script" path="res://scripts/systems/FarmToolController.gd" id="13_farm_tools"]
+[ext_resource type="Script" path="res://scripts/ui/Hotbar.gd" id="14_hotbar"]
+[ext_resource type="PackedScene" path="res://scenes/ui/CookingActionPanel.tscn" id="15_cooking"]
+[ext_resource type="Script" path="res://scripts/world/ProximityPrompts.gd" id="16_proximity"]
+[ext_resource type="Script" path="res://scripts/ui/ToastManager.gd" id="17_toast"]
+[ext_resource type="Script" path="res://scripts/ui/HotkeyHelp.gd" id="18_help"]
+[ext_resource type="PackedScene" path="res://scenes/ui/NightSummaryPanel.tscn" id="19_summary"]
+[ext_resource type="Script" path="res://scripts/ui/FarmForecastBadge.gd" id="20_forecast"]
+[ext_resource type="PackedScene" path="res://scenes/ui/UpgradeShopPanel.tscn" id="21_upgrade_shop"]
+[ext_resource type="Script" path="res://scripts/ui/SeedPanel.gd" id="22_seeds"]
+[ext_resource type="Script" path="res://scripts/systems/SeatManager.gd" id="23_seats"]
+[ext_resource type="Script" path="res://scripts/systems/ServeSystem.gd" id="24_serve"]
+[ext_resource type="Script" path="res://scripts/ui/HotbarController.gd" id="25_hotbar_controller"]
+[ext_resource type="PackedScene" path="res://scenes/world/DiningTable.tscn" id="26_dining_table"]
+[ext_resource type="Script" path="res://scripts/world/IndoorPathfinder.gd" id="27_indoor_pathfinder"]
+[ext_resource type="PackedScene" path="res://scenes/world/FarmMap.tscn" id="28_farm_map"]
+[ext_resource type="PackedScene" path="res://scenes/world/NightStreet.tscn" id="29_night_street"]
+[ext_resource type="Script" path="res://scripts/world/JuiceEffects.gd" id="30_juice"]
+
+
+[node name="Main" type="Node2D"]
+physics_interpolation_mode = 2
+script = ExtResource("1_main")
+
+[node name="SeatManager" type="Node" parent="."]
+script = ExtResource("23_seats")
+
+[node name="IndoorPathfinder" type="Node" parent="."]
+script = ExtResource("27_indoor_pathfinder")
+
+[node name="ServeSystem" type="Node" parent="."]
+script = ExtResource("24_serve")
+
+[node name="HotbarController" type="Node" parent="."]
+script = ExtResource("25_hotbar_controller")
+
+[node name="GroundLayer" type="Node2D" parent="."]
+z_index = -3
+
+[node name="WorldView" type="Node2D" parent="GroundLayer"]
+z_index = 1
+script = ExtResource("5_world")
+
+[node name="NeighborInteriors" type="Node2D" parent="GroundLayer"]
+z_index = 1
+script = ExtResource("12_neighborhood")
+interiors_only = true
+
+[node name="WorldYSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="FarmMap" parent="WorldYSort" instance=ExtResource("28_farm_map")]
+
+[node name="NightStreet" parent="WorldYSort" instance=ExtResource("29_night_street")]
+visible = false
+
+[node name="Player" parent="WorldYSort" instance=ExtResource("2_player")]
+position = Vector2(330, 380)
+
+[node name="DiningZone" type="Node2D" parent="WorldYSort"]
+y_sort_enabled = true
+
+[node name="DiningTable1" parent="WorldYSort/DiningZone" instance=ExtResource("26_dining_table")]
+position = Vector2(282, 241)
+metadata/table_id = 0
+
+[node name="DiningTable2" parent="WorldYSort/DiningZone" instance=ExtResource("26_dining_table")]
+position = Vector2(430, 241)
+metadata/table_id = 1
+
+[node name="DiningTable3" parent="WorldYSort/DiningZone" instance=ExtResource("26_dining_table")]
+position = Vector2(578, 241)
+metadata/table_id = 2
+
+[node name="DiningTable4" parent="WorldYSort/DiningZone" instance=ExtResource("26_dining_table")]
+position = Vector2(350, 353)
+metadata/table_id = 3
+
+[node name="DiningTable5" parent="WorldYSort/DiningZone" instance=ExtResource("26_dining_table")]
+position = Vector2(498, 353)
+metadata/table_id = 4
+
+[node name="DoorSpawnPoint" type="Marker2D" parent="WorldYSort/DiningZone"]
+position = Vector2(360, 436)
+
+[node name="Waiting" type="Node2D" parent="WorldYSort/DiningZone"]
+
+[node name="BilliardsEast" type="Marker2D" parent="WorldYSort/DiningZone/Waiting"]
+position = Vector2(684, 405)
+
+[node name="LoungeWest" type="Marker2D" parent="WorldYSort/DiningZone/Waiting"]
+position = Vector2(74, 399)
+
+[node name="BilliardsWest" type="Marker2D" parent="WorldYSort/DiningZone/Waiting"]
+position = Vector2(532, 404)
+
+[node name="LoungeEast" type="Marker2D" parent="WorldYSort/DiningZone/Waiting"]
+position = Vector2(181, 399)
+
+[node name="FarmSprinklers" type="Node2D" parent="WorldYSort"]
+y_sort_enabled = true
+
+[node name="WorldCollisions" type="Node2D" parent="."]
+
+[node name="ProximityPrompts" type="Node2D" parent="."]
+script = ExtResource("16_proximity")
+
+[node name="JuiceEffects" type="Node2D" parent="."]
+script = ExtResource("30_juice")
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="GameUI" parent="UILayer" instance=ExtResource("4_ui")]
+
+[node name="CookingActionPanel" parent="UILayer" instance=ExtResource("15_cooking")]
+visible = false
+
+[node name="NightSummaryPanel" parent="UILayer" instance=ExtResource("19_summary")]
+
+[node name="UpgradeShopPanel" parent="UILayer" instance=ExtResource("21_upgrade_shop")]
+
+[node name="SeedPanel" type="Control" parent="UILayer"]
+visible = false
+offset_left = 16.0
+offset_top = 51.0
+offset_right = 464.0
+offset_bottom = 197.0
+z_index = 99
+mouse_force_pass_scroll_events = false
+script = ExtResource("22_seeds")
+
+[node name="FarmForecastBadge" type="Control" parent="UILayer"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+z_index = 117
+script = ExtResource("20_forecast")
+
+[node name="Hotbar" type="Control" parent="UILayer"]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -125.0
+offset_top = -43.0
+offset_right = 125.0
+offset_bottom = -7.0
+grow_horizontal = 2
+mouse_force_pass_scroll_events = false
+script = ExtResource("14_hotbar")
+
+[node name="SeedBagButton" type="Button" parent="UILayer/Hotbar"]
+layout_mode = 0
+offset_left = 202.0
+offset_top = -13.0
+offset_right = 250.0
+offset_bottom = 1.0
+mouse_default_cursor_shape = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 8
+text = "[Q] 种子包"
+
+[node name="PauseMenu" parent="UILayer" instance=ExtResource("11_pause")]
+visible = false
+
+[node name="ToastManager" type="Control" parent="UILayer"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+z_index = 116
+script = ExtResource("17_toast")
+
+[node name="HotkeyHelp" type="Control" parent="UILayer"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+z_index = 128
+script = ExtResource("18_help")
+
+[node name="FarmSystem" type="Node" parent="."]
+script = ExtResource("6_farm")
+
+[node name="FarmToolController" type="Node2D" parent="."]
+process_mode = 3
+z_index = 2
+script = ExtResource("13_farm_tools")
+
+[node name="CookingSystem" type="Node" parent="."]
+script = ExtResource("7_cooking")
+
+[node name="MarketSystem" type="Node" parent="."]
+script = ExtResource("8_market")
+
+[node name="ServiceSystem" type="Node" parent="."]
+script = ExtResource("9_service")
+
+[node name="StreetSystem" type="Node" parent="."]
+script = ExtResource("10_street")
