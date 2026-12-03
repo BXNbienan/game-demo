@@ -1,6 +1,13 @@
 extends Node2D
 
 const WorldLayout = preload("res://scripts/world/world_layout.gd")
+const Farmhouse := preload("res://scripts/world/FarmhouseInterior.gd")
+const HOME_STATIONS := {
+	"door": "[E] 出门", "bed": "[E] 睡觉", "storage": "[E] 开箱",
+	"water": "[E] 补水", "hearth": "[E] 做菜", "prep": "[E] 备菜", "tea": "[E] 看农事",
+	"seeds": "[E] 订种子", "forecast": "[E] 看风向", "upgrade": "[E] 装修",
+}
+const HOME_REACH := 23.0
 const Neighborhood = preload("res://scripts/world/neighborhood.gd")
 const Retro := preload("res://scripts/ui/ChineseRetroTheme.gd")
 const FollowCamera := preload("res://scripts/world/StardewCamera2D.gd")
@@ -73,6 +80,7 @@ var seed_cost_queue: Array = []
 var farm_tiles: Dictionary = {}   # Vector2i -> {crop, growth, watered, plant_cost}
 var farm_feedback: String = "用 1–9 选择农具和种子，面向田格按 E。"
 var cooking_item: int = -1
+var cooking_room := "shop"
 var cooking_batch_size := 1
 var cooking_extra_produce_cost := 0.0
 var cooking_time_scale := 1.0
@@ -294,19 +302,22 @@ func is_daytime() -> bool:
 	return room == "farm" or room == "home"
 
 func home_door_pos() -> Vector2:
-	return Vector2(map_size().x * 0.5, map_size().y - GameData.HOME_DOOR_MARGIN)
+	return home_station_point("door")
 
 func home_upgrade_pos() -> Vector2:
-	return Vector2(map_size().x - 96.0, GameData.HOME_UPGRADE_POINT.y)
+	return home_station_point("upgrade")
 
 func house_bed_pos() -> Vector2:
-	return Vector2(map_size().x - GameData.HOUSE_BED_X_OFFSET, 188.0)
+	return Farmhouse.anchor(GameData.HOME_ROOM_MAPS[house_level - 1], "bed")
 
 func house_bed_point() -> Vector2:
-	return house_bed_pos() + Vector2(0, 30)
+	return home_station_point("bed")
+
+func home_station_point(id: String) -> Vector2:
+	return Farmhouse.approach(GameData.HOME_ROOM_MAPS[house_level - 1], id)
 
 func has_bed() -> bool:
-	return house_level >= GameData.HOUSE_BED_MIN_LEVEL
+	return house_level >= 1
 
 func is_sleeping() -> bool:
 	return sleep_phase != 0
@@ -325,6 +336,9 @@ func begin_sleep(from_bed: bool = false) -> void:
 		return
 	if service_started:
 		show_toast("夜市还在营业，收摊后再休息。", true)
+		return
+	if cooking_item >= 0:
+		show_toast("灶上还有菜，起锅后再歇息。", true)
 		return
 	toast_manager.dismiss()
 	inventory_open = false
@@ -398,7 +412,7 @@ func _apply_sleep() -> void:
 	day_minute_fraction = 0.0
 	if sleep_from_bed:
 		room = "home"
-		player.position = house_bed_point() + Vector2(-40, 6)
+		player.position = house_bed_point()
 	else:
 		room = "farm"
 		player.position = GameData.HOME_SPAWN
@@ -690,7 +704,14 @@ func _connect_farm_toolbar() -> void:
 	farm.publish_seed_counts()
 
 func seed_panel_visible() -> bool:
-	return room == "farm" and panel_open and panel_mode in ["seeds", "seed_bag"] and not inventory_open and sleep_phase == 0
+	return is_daytime() and panel_open and panel_mode in ["seeds", "seed_bag"] and not inventory_open and sleep_phase == 0
+
+func _open_seed_orders() -> void:
+	panel_open = true
+	panel_mode = "seeds"
+	requested_seed_qty = 1
+	farm_tools.refresh_enabled()
+	play_sfx("ui_open")
 
 func seed_selection() -> int:
 	return selected_bag_crop if panel_mode == "seed_bag" else selected_crop
@@ -827,7 +848,7 @@ func _on_player_movement_step(direction: Vector2) -> void:
 
 func _begin_night_market() -> void:
 	enter_room("market")
-	if service_started or cooking_item >= 0:
+	if service_started or (cooking_item >= 0 and cooking_room == "shop"):
 		return
 	_activate_forecast()
 	orders.reset()
@@ -959,13 +980,36 @@ func _position_is_clear(point: Vector2) -> bool:
 func _ensure_player_clear() -> void:
 	# Old saves and house upgrades may place the feet inside a new footprint.
 	if _position_is_clear(player.position): return
-	var origin := player.position.clamp(Vector2(8,156) if room == "home" else Vector2(8,8), map_size()-Vector2(8,8))
+	var safe_area := Farmhouse.walk_bounds(map_size()).grow(-8.0) if room == "home" else Rect2(Vector2.ZERO, map_size()).grow(-8.0)
+	var origin := player.position.clamp(safe_area.position, safe_area.end)
 	for radius in range(0,161,8):
 		for offset in [Vector2(0,radius),Vector2(-radius,0),Vector2(radius,0),Vector2(0,-radius),Vector2(-radius,radius),Vector2(radius,radius)]:
 			var candidate: Vector2 = origin + offset
 			if _position_is_clear(candidate):
 				player.position = candidate
 				return
+	if room == "home":
+		player.position = home_door_pos() + Vector2(0, -30)
+
+func use_home_station(id: String) -> bool:
+	if room != "home" or is_player_input_blocked() or not HOME_STATIONS.has(id):
+		return false
+	if player.global_position.distance_to(home_station_point(id)) > HOME_REACH:
+		return false
+	match id:
+		"door": enter_room("farm")
+		"bed": sleep_to_next_day()
+		"storage": open_shared_inventory()
+		"water":
+			farm_tools.refill()
+			show_toast("水壶已补满 · %d/%d" % [farm_tools.water, farm_tools.WATER_CAPACITY])
+		"seeds": _open_seed_orders()
+		"forecast": inspect_forecast()
+		"upgrade": _open_home_upgrade()
+		"hearth", "prep": _open_kitchen_panel()
+		"tea":
+			show_toast("今日农事 · 可收 %d 块田 · 已备菜 %d 份" % [farm.mature_count(), total_ready_stock()])
+	return true
 
 func _handle_room_interact() -> bool:
 	if not panel_open and not settlement_open and neighborhood_view.interact():
@@ -979,15 +1023,14 @@ func _handle_room_interact() -> bool:
 				enter_room("home")
 				return true
 		"home":
-			if player.global_position.distance_to(home_door_pos()) <= 34.0:
-				enter_room("farm")
-				return true
-			if has_bed() and player.global_position.distance_to(house_bed_point()) <= GameData.HOUSE_BED_RADIUS:
-				sleep_to_next_day()
-				return true
-			if player.global_position.distance_to(home_upgrade_pos()) <= GameData.HOUSE_UPGRADE_RADIUS:
-				_open_home_upgrade()
-				return true
+			var nearest := ""
+			var closest := HOME_REACH + 0.001
+			for id: String in HOME_STATIONS:
+				var distance := player.global_position.distance_to(home_station_point(id))
+				if distance < closest:
+					nearest = id
+					closest = distance
+			return use_home_station(nearest)
 		"market":
 			if player.global_position.distance_to(night_street.get_node("Triggers/WestGate").global_position) <= 21:
 				return_through_market_gate()
@@ -1102,12 +1145,18 @@ func _near_billiards() -> bool:
 	return room == "shop" and player.global_position.distance_to(GameData.SHOP_BILLIARDS_INTERACT) <= 32.0
 
 func _near_prep_station() -> bool:
+	if room == "home":
+		var at := player.global_position
+		return at.distance_to(home_station_point("hearth")) <= HOME_REACH or at.distance_to(home_station_point("prep")) <= HOME_REACH
 	if room != "shop":
 		return false
 	var point := player.global_position
 	return point.distance_to(GameData.SHOP_PREP_INTERACT) <= 38.0 or point.distance_to(GameData.SHOP_STOVE_INTERACT) <= 38.0
 
 func _open_kitchen_panel() -> void:
+	if cooking_item >= 0 and room != cooking_room:
+		show_toast("另一处灶上还有菜，起锅后再开火。", true)
+		return
 	if not _near_prep_station():
 		var hint := "进店后走到左上方厨房，在备菜台或灶台按 C。"
 		panel_feedback = hint
@@ -1118,11 +1167,13 @@ func _open_kitchen_panel() -> void:
 	panel_open = true
 	panel_mode = "prep"
 	_show_selected_dish_page()
-	panel_feedback = "Tab 翻页 · 1–6 / 点击选菜 · Enter 开灶 · B 采购 · Esc 返回"
+	panel_feedback = "Tab 翻页 · 1–6 / 点击选菜 · Enter 开灶 · Esc 返回"
+	if room == "shop":
+		panel_feedback += " · B 采购"
 	play_sfx("ui_open")
 
 func kitchen_panel_visible() -> bool:
-	return room == "shop" and panel_open and panel_mode == "prep" and not inventory_open and not game_finished and not close_confirmation_open
+	return room in ["home", "shop"] and panel_open and panel_mode == "prep" and not inventory_open and not game_finished and not close_confirmation_open
 
 func upgrade_shop_visible() -> bool:
 	return room == "market" and panel_open and panel_mode == "upgrade_shop" and not inventory_open and not settlement_open and not close_confirmation_open
@@ -1273,13 +1324,19 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Neighborhood.has_room(room):
 		get_viewport().set_input_as_handled()
 		return
+	if kitchen_panel_visible():
+		_handle_kitchen_key(key)
+		get_viewport().set_input_as_handled()
+		return
 	# Daytime cottage controls are handled separately from night-market panels.
 	if home_mode:
-		if room == "home":
-			get_viewport().set_input_as_handled()
-			return
 		if seed_panel_visible():
 			_handle_seed_panel_key(key)
+			get_viewport().set_input_as_handled()
+			return
+		if room == "home":
+			if key.keycode == KEY_C and not panel_open and _near_prep_station():
+				_open_kitchen_panel()
 			get_viewport().set_input_as_handled()
 			return
 
@@ -1289,10 +1346,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if key.keycode == KEY_Q:
 			_open_seed_bag()
 		elif key.keycode == KEY_B:
-			panel_open = true
-			panel_mode = "seeds"
-			requested_seed_qty = 1
-			farm_tools.refresh_enabled()
+			_open_seed_orders()
 		elif key.keycode == KEY_F:
 			_begin_night_market()
 		elif key.keycode == KEY_T:
@@ -1300,7 +1354,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 
-	if panel_open and panel_mode in ["menu", "prep"] and key.keycode in [KEY_TAB, KEY_PAGEUP, KEY_PAGEDOWN]:
+	if panel_open and panel_mode == "menu" and key.keycode in [KEY_TAB, KEY_PAGEUP, KEY_PAGEDOWN]:
 		var step := -1 if key.keycode == KEY_PAGEUP else 1
 		dish_page = posmod(dish_page + step, dish_page_count())
 		get_viewport().set_input_as_handled()
@@ -1335,20 +1389,6 @@ func _unhandled_input(event: InputEvent) -> void:
 				requested_stock_qty = mini(GameData.MAX_PURCHASE_BATCH, requested_stock_qty + 1)
 			elif key.keycode in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]:
 				_buy_stock()
-		elif panel_mode == "prep":
-			var dish := _dish_hotkey(key.keycode)
-			if dish >= 0:
-				select_kitchen_dish(dish)
-			elif key.keycode == KEY_ESCAPE:
-				panel_open = false
-			elif key.keycode == KEY_B:
-				_open_stock_panel("prep")
-			elif key.keycode == KEY_F and not service_started:
-				_finish_stocking_and_start_service()
-			elif key.keycode in [KEY_ENTER, KEY_KP_ENTER]:
-				_start_cooking(2 if key.shift_pressed else 1)
-			elif key.keycode == KEY_SPACE and cooking_item >= 0:
-				_attempt_cooking_timing()
 		get_viewport().set_input_as_handled()
 		return
 
@@ -1373,6 +1413,26 @@ func _unhandled_input(event: InputEvent) -> void:
 	else:
 		return
 	get_viewport().set_input_as_handled()
+
+func _handle_kitchen_key(key: InputEventKey) -> void:
+	var dish := _dish_hotkey(key.keycode)
+	if dish >= 0:
+		select_kitchen_dish(dish)
+	elif key.keycode in [KEY_TAB, KEY_PAGEUP, KEY_PAGEDOWN]:
+		var step := -1 if key.keycode == KEY_PAGEUP or (key.keycode == KEY_TAB and key.shift_pressed) else 1
+		dish_page = posmod(dish_page + step, dish_page_count())
+	elif key.keycode == KEY_ESCAPE:
+		panel_open = false
+	elif key.keycode == KEY_B and room == "shop":
+		_open_stock_panel("prep")
+	elif key.keycode == KEY_F and room == "shop" and not service_started:
+		_finish_stocking_and_start_service()
+	elif key.keycode == KEY_R and room == "shop" and not service_started and cooking_item < 0:
+		_return_to_home_for_farming()
+	elif key.keycode in [KEY_ENTER, KEY_KP_ENTER]:
+		_start_cooking(2 if key.shift_pressed else 1)
+	elif key.keycode == KEY_SPACE and cooking_item >= 0:
+		_attempt_cooking_timing()
 
 func _open_stock_panel(return_mode: String) -> void:
 	panel_open = true
@@ -1594,6 +1654,7 @@ func to_save_dict() -> Dictionary:
 		"equipment": game_state.save_data(),
 		"farm_tiles": tiles,
 		"outdoor_layout": 2,
+		"farmhouse_layout": 1,
 		"pending_transplants": farm.save_pending_transplants(),
 		"home_mode": home_mode,
 		"room": room,
@@ -1640,6 +1701,7 @@ func _save_session() -> Dictionary:
 		"rng_state": str(rng.state),
 		"cooking": {
 			"item": cooking_item,
+			"room": cooking_room,
 			"remaining": cooking_time_remaining,
 			"total": cooking_time_total,
 			"produce_cost": cooking_produce_cost,
@@ -1711,7 +1773,7 @@ func apply_save_dict(state: Dictionary) -> void:
 	var session := _saved_dict(state, "session")
 	game_state.restore_data(equipment, farm_tiles, session.has("forecast"))
 	farm.sync_sprinkler_nodes()
-	_restore_session(session, old_layout)
+	_restore_session(session, old_layout, int(state.get("farmhouse_layout", 0)) < 1)
 	var tool_state := _saved_dict(state, "farm_tools")
 	farm.restore_seed_slots(tool_state.get("seed_slots"))
 	farm_tools.restore_save(tool_state)
@@ -1740,7 +1802,7 @@ func _saved_dict(state: Dictionary, key: String) -> Dictionary:
 	var section: Variant = state.get(key)
 	return section if section is Dictionary else {}
 
-func _restore_session(session: Dictionary, old_layout: bool = false) -> void:
+func _restore_session(session: Dictionary, old_layout: bool, old_farmhouse: bool) -> void:
 	night_summary.close_statement()
 	daily_stats.restore_detail(_saved_dict(session, "daily_stats"), reputation, not session.is_empty())
 	daily_forecast.restore_state(_saved_dict(session, "forecast"), night, weather().id)
@@ -1770,6 +1832,7 @@ func _restore_session(session: Dictionary, old_layout: bool = false) -> void:
 
 	var cooking_state := _saved_dict(session, "cooking")
 	cooking_item = clampi(int(cooking_state.get("item", -1)), -1, GameData.ITEMS.size() - 1)
+	cooking_room = "home" if cooking_state.get("room", "shop") == "home" else "shop"
 	cooking_time_remaining = float(cooking_state.get("remaining", 0.0))
 	cooking_time_total = float(cooking_state.get("total", 0.0))
 	cooking_produce_cost = float(cooking_state.get("produce_cost", 0.0))
@@ -1818,7 +1881,10 @@ func _restore_session(session: Dictionary, old_layout: bool = false) -> void:
 		"shop": player.position = GameData.SHOP_SPAWN
 		_: player.position = Neighborhood.INTERIOR_SPAWN
 	var saved_position: Variant = session.get("position")
-	if saved_position is Array and saved_position.size() == 2 and (not old_layout or room not in ["farm", "market"]):
+	var changed_interior := room == "home" and old_farmhouse
+	if changed_interior:
+		panel_open = false
+	if saved_position is Array and saved_position.size() == 2 and not changed_interior and (not old_layout or room not in ["farm", "market"]):
 		player.position = Vector2(float(saved_position[0]), float(saved_position[1]))
 	player.velocity = Vector2.ZERO
 	_apply_wall_mode()

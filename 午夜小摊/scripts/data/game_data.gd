@@ -96,8 +96,8 @@ const MAX_PURCHASE_BATCH := Config.MAX_PURCHASE_BATCH
 const FARM_MAP := Vector2(Outdoor.FARM_SIZE * Outdoor.TILE)
 const MARKET_MAP := Vector2(Outdoor.STREET_SIZE * Outdoor.TILE)
 const SHOP_MAP := Vector2(720, 448)
-## 小屋内部随扩建等级变宽：Lv1 / Lv2 / Lv3
-const HOME_ROOM_MAPS := [Vector2(480, 270), Vector2(580, 270), Vector2(680, 270)]
+## 农舍扩建同时增加开间和进深，坐标使用地图逻辑像素。
+const HOME_ROOM_MAPS := [Vector2(768, 448), Vector2(864, 480), Vector2(960, 512)]
 
 # 白天 · 小屋农场
 const HOME_SPAWN := Outdoor.FARM_SPAWN
@@ -113,19 +113,12 @@ const NIGHT_OPEN_MINUTE := 20 * 60
 const NIGHT_SHIFT_MINUTES := 6 * 60
 
 # 小屋内部
-const HOME_DOOR_MARGIN := 34.0      # 门在底部中央，离下边缘的距离
-const HOME_UPGRADE_POINT := Vector2(0, 208)   # x 由房间宽度推出（靠右）
-const HOUSE_UPGRADE_RADIUS := 34.0
 const HOUSE_STYLES := [
 	{"id": "wa", "name": "田园木屋", "cost": 0, "desc": "暖木地板、格窗与布帘"},
 	{"id": "yo", "name": "暖木小屋", "cost": 120, "desc": "木地板 + 吊灯，明亮一点"},
 	{"id": "chaya", "name": "茶室", "cost": 260, "desc": "深色木地板 + 挂轴 + 茶具"},
 ]
 const HOUSE_EXPAND_COSTS := [200, 450]        # Lv1→2、Lv2→3
-## 扩建到 Lv2 之后屋里才有床，可以睡到第二天
-const HOUSE_BED_MIN_LEVEL := 2
-const HOUSE_BED_X_OFFSET := 232.0             # 床离右边墙的距离
-const HOUSE_BED_RADIUS := 30.0
 
 # 夜晚 · 夜市
 const MARKET_SPAWN := Outdoor.MARKET_SPAWN

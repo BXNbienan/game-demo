@@ -204,6 +204,21 @@ func run() -> void:
 		check(game.toast_manager.message == landmark.message, "E at %s shows its dialogue (%s)" % [landmark.name, game.toast_manager.message])
 	check(not clear_at(Vector2(920, 179)) and not clear_at(Vector2(1104, 122)),
 		"The theatre and new courtyard building have solid feet")
+	await move_to(Vector2(116, 175))
+	await walk(&"move_up", 40)
+	check(game.player.position.y < 145, "Walk through the west moon gate into the tea garden")
+	await move_to(Vector2(91, 175))
+	await walk(&"move_up", 40)
+	check(game.player.position.y >= 149, "The same walk stops at the moon gate's masonry wing")
+	for id in ["flower_shop", "produce_shop"]:
+		var shop := Neighborhood.shop_data(id)
+		await move_to(shop.door + Vector2(0, 3))
+		key(KEY_E)
+		check(game.room == id, "Enter the relocated %s through its visible door" % id)
+		await move_to(Neighborhood.INTERIOR_DOOR)
+		key(KEY_E)
+		check(game.room == "market" and game.player.position.distance_to(shop.door) <= 10,
+			"Leave the shop at its own new doorstep")
 	for bridge_x in [272, 944]:
 		await move_to(Vector2(bridge_x, 450))
 		await walk(&"move_down", 64)

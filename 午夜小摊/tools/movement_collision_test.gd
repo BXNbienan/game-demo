@@ -1,5 +1,7 @@
 extends SceneTree
 const Outdoor := preload("res://scripts/world/OutdoorMapLayout.gd")
+const Farmhouse := preload("res://scripts/world/FarmhouseInterior.gd")
+const Neighborhood := preload("res://scripts/world/neighborhood.gd")
 var game: Node2D
 var checks := 0
 var failures: Array[String] = []
@@ -78,8 +80,8 @@ func _run() -> void:
 	game.player.set_physics_process(false)
 	var probes := {
 		"farm":[Vector2(563,72),Vector2(480,120),Vector2(435,154),Vector2(474,156),Vector2(62,258),Vector2(559,345),Vector2(641,321)],
-		"market":[Vector2(678,230),Vector2(771,236),Vector2(710,212),Vector2(737,213),Vector2(768,211),Vector2(424,204),Vector2(200,360),Vector2(350,362),Vector2(635,359)],
-		"home":[Vector2(58,198),Vector2(112,214),Vector2(182,205),Vector2(384,212)],
+		"market":[Vector2(678,230),Vector2(771,236),Vector2(710,212),Vector2(737,213),Vector2(768,211),Vector2(424,204)],
+		"home":[],
 		"shop": [Vector2(120,87)],
 		"tea_house":[Vector2(100,195),Vector2(370,195),Vector2(64,265),Vector2(380,265)],
 		"general_store":[Vector2(80,180),Vector2(390,180)],
@@ -87,6 +89,9 @@ func _run() -> void:
 	}
 	for body: StaticBody2D in game.seats.table_bodies():
 		probes.shop.append(body.get_child(0).global_position)
+	for id in ["sweet_shop", "flower_shop", "produce_shop"]:
+		var facade: Rect2 = Neighborhood.shop_data(id).front
+		probes.market.append(Vector2(facade.get_center().x, facade.end.y-4))
 	for furniture: Rect2 in [GameData.SHOP_PREP_BENCH, GameData.SHOP_STOVE, GameData.SHOP_BAR, GameData.SHOP_BILLIARDS]:
 		probes.shop.append(Vector2(furniture.get_center().x, furniture.end.y - 2))
 	for room: String in probes:
@@ -103,8 +108,10 @@ func _run() -> void:
 		elif room == "market":
 			for p in [Vector2(240,146),Vector2(416,146),Vector2(592,146),GameData.MARKET_DOOR]:
 				check(can_reach(points,p,18),"Market door reachable %s" % p)
-			for p in [GameData.STALL_INTERACT,Vector2(207,381),Vector2(405,381),Vector2(635,381)]:
-				check(can_reach(points,p,12),"Counter approach reachable %s" % p)
+			check(can_reach(points,GameData.STALL_INTERACT,12), "Reach the shop service window")
+			for id in ["sweet_shop", "flower_shop", "produce_shop"]:
+				var facade := Neighborhood.shop_data(id)
+				check(can_reach(points,facade.door,8) and can_reach(points,facade.talk,8),"Reach %s door and vendor" % id)
 			var rear := Vector2(416,70)
 			check(clear_at(rear) and can_reach(points,rear,9),"Night market can be crossed behind the rear facade")
 		elif room == "shop":
@@ -114,7 +121,7 @@ func _run() -> void:
 			for point in [GameData.SHOP_PREP_INTERACT, GameData.SHOP_STOVE_INTERACT, GameData.SHOP_BAR_INTERACT, GameData.SHOP_BILLIARDS_INTERACT]:
 				check(can_reach(points,point,8),"Reach interior station %s" % point)
 		elif room == "home":
-			check(can_reach(points,game.home_upgrade_pos(),34),"Renovation desk reachable")
+			verify_home_routes(points, 1)
 		else:
 			check(can_reach(points,Vector2(240,146),20),"Shop owner reachable "+room)
 	for level in [2,3]:
@@ -122,6 +129,7 @@ func _run() -> void:
 		game.enter_room("home")
 		await wait_physics()
 		var points := reachable()
+		verify_home_routes(points, level)
 		check(not clear_at(game.house_bed_pos()),"Bed collision level %d" % level)
 		check(can_reach(points,game.house_bed_point(),24),"Bed reachable level %d" % level)
 		check(can_reach(points,game.home_upgrade_pos(),34),"Desk reachable level %d" % level)
@@ -179,6 +187,14 @@ func _run() -> void:
 	check(game.seats._leaving.is_empty(), "Departing guests disappear after the doorway fade")
 	print("RESULT ",checks-failures.size(),"/",checks," failures=",failures)
 	quit(0 if failures.is_empty() else 1)
+
+func verify_home_routes(points: Array[Vector2], level: int) -> void:
+	var size: Vector2 = game.map_size()
+	for id: String in game.HOME_STATIONS:
+		var at := Farmhouse.approach(size, id)
+		check(clear_at(at) and can_reach(points, at, 7), "Walk from farmhouse door to %s (Lv%d)" % [id, level])
+		if id != "door":
+			check(not clear_at(Farmhouse.anchor(size, id)), "Solid furniture feet at %s (Lv%d)" % [id, level])
 
 func path_clear(from: Vector2, to: Vector2) -> bool:
 	var path: PackedVector2Array = game.indoor_pathfinder.get_walk_path(from, to)

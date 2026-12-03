@@ -6,8 +6,9 @@ const Street := preload("res://scripts/world/old_street_art.gd")
 const Art := preload("res://scripts/world/pastoral_art.gd")
 const MarketArt := preload("res://scripts/world/market_art.gd")
 const Town := preload("res://scripts/world/RiversideQuarter.gd")
-const SLATE: Array[Color] = [Color("#434952"), Color("#4c4f56"), Color("#514e52"), Color("#444955")]
-const PLAZA: Array[Color] = [Color("#5e605f"), Color("#555963"), Color("#57575d"), Color("#615e5b")]
+const TownGround := preload("res://scripts/world/TownGround.gd")
+const Garden := preload("res://scripts/world/MarketGarden.gd")
+var street_surface := TownGround.new()
 const CRATES := [Rect2(704, 194, 19, 19), Rect2(730, 199, 17, 15), Rect2(757, 189, 23, 21)]
 const LIGHTS := [Vector2(678, 229), Vector2(771, 235), Vector2(319, 249), Vector2(114, 289)]
 const PUDDLES := [Vector2(143, 239), Vector2(296, 286), Vector2(392, 223), Vector2(511, 248),
@@ -25,6 +26,7 @@ func _ready() -> void:
 	for r in CRATES:
 		add_sorted_prop("Crates", Vector2(r.get_center().x, r.end.y), func(c: CanvasItem) -> void: Street.crate(c, r))
 	Town.add_props(self)
+	Garden.add_props(self)
 	ground.queue_redraw()
 
 func collision_footprints() -> Array[Rect2]:
@@ -37,6 +39,7 @@ func collision_footprints() -> Array[Rect2]:
 	for r in CRATES:
 		rects.append(Rect2(r.position.x, r.end.y - 7, r.size.x, 7))
 	rects.append_array(Town.footprints(map_pixel_size().x))
+	rects.append_array(Garden.footprints())
 	for landmark in $WorldYSort/TownLandmarks.get_children():
 		if landmark.solid_width > 0:
 			rects.append(landmark.footprint())
@@ -46,14 +49,9 @@ func shop_door_position() -> Vector2:
 	return $Triggers/ShopDoorMarker.global_position
 
 func _paint_ground() -> void:
-	var old_quarter := Rect2(0, 0, 800, 384)
-	Terrain.paving(ground, old_quarter, SLATE)
-	Terrain.paving(ground, L.pixels(L.STREET_ROAD_CELLS).intersection(old_quarter), PLAZA)
-	for y in [208, 285]:
-		Art.box(ground, 0, y, old_quarter.size.x, 2, Color("#34363e"))
-		for x in range(0, int(old_quarter.size.x), 23):
-			Art.box(ground, x, y - 1, 20, 1, Color("#929084", 0.48))
+	street_surface.draw(ground, map_pixel_size())
 	Town.draw_ground(ground, map_pixel_size())
+	Garden.draw_ground(ground)
 	for i in range(PUDDLES.size()):
 		var p: Vector2 = PUDDLES[i]
 		var width := 11 + posmod(i*13, 16)

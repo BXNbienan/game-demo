@@ -142,17 +142,20 @@ func issue_for(cell: Vector2i) -> String:
 		return "请面向农田"
 	return String(_tool_issue.call(selected_slot, cell))
 
+func refill() -> void:
+	water = WATER_CAPACITY
+	water_changed.emit(water, WATER_CAPACITY)
+	_play_sfx("refill")
+	var host := get_parent()
+	if host != null and host.get("juice") != null:
+		host.juice.spawn_refill(_player.global_position)
+
 func use_selected() -> void:
 	if not enabled():
 		return
 	if can_refill():
-		water = WATER_CAPACITY
-		water_changed.emit(water, WATER_CAPACITY)
+		refill()
 		_show_notice("水壶已补满", _player.global_position, false)
-		_play_sfx("refill")
-		var host := get_parent()
-		if host != null and host.get("juice") != null:
-			host.juice.spawn_refill(_player.global_position)
 		return
 	var cell := target_cell()
 	var reason := issue_for(cell)

@@ -37,13 +37,13 @@ const HOUSES := [
 	},
 	{
 		"id": "flower_shop", "name": "晚风花铺", "owner": "小满", "kind": "flowers",
-		"front": Rect2(300,337,145,33), "door": Vector2(405,378), "color": Color("#719575"),
-		"talk": Vector2(374,380), "line": "送你一阵花香，祝你今晚生意好。",
+		"front": Rect2(318,352,145,33), "door": Vector2(423,393), "color": Color("#719575"),
+		"talk": Vector2(392,395), "line": "送你一阵花香，祝你今晚生意好。",
 	},
 	{
 		"id": "produce_shop", "name": "田野鲜蔬", "owner": "田叔", "kind": "produce",
-		"front": Rect2(515,337,167,33), "door": Vector2(635,378), "color": Color("#c29457"),
-		"talk": Vector2(604,380), "line": "自家种的时令果蔬，新鲜得很。",
+		"front": Rect2(535,320,167,33), "door": Vector2(655,361), "color": Color("#c29457"),
+		"talk": Vector2(624,363), "line": "自家种的时令果蔬，新鲜得很。",
 	},
 ]
 var game: Node2D

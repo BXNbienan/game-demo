@@ -94,10 +94,10 @@ func _add_farm() -> void:
 	_rectangle("Pond", L.pixels(L.POND_CELLS).grow(16), "[E] 补水", refill, can_refill, Vector2(0, -30))
 
 func _add_home() -> void:
-	_circle("Exit", game.home_door_pos(), 34.0, "[E] 出门", game.enter_room.bind("farm"))
-	_circle("Upgrade", game.home_upgrade_pos(), GameData.HOUSE_UPGRADE_RADIUS, "[E] 装修", game._open_home_upgrade)
-	if game.has_bed():
-		_circle("Bed", game.house_bed_point(), GameData.HOUSE_BED_RADIUS, "[E] 睡觉", game.sleep_to_next_day)
+	for id: String in game.HOME_STATIONS:
+		var prompt_name := "Exit" if id == "door" else id.capitalize()
+		_circle(prompt_name, game.home_station_point(id), game.HOME_REACH, game.HOME_STATIONS[id],
+			game.use_home_station.bind(id))
 
 func _add_market() -> void:
 	for landmark in game.night_street.get_node("WorldYSort/TownLandmarks").get_children():

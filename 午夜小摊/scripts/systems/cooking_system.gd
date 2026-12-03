@@ -35,7 +35,7 @@ func _append_ingredient_rows(rows: Array[Dictionary], recipe: Array, catalog: Ar
 
 func _start_cooking(servings: int = 1) -> void:
 	if not game._near_prep_station():
-		game.panel_feedback = "请在店内厨房的备菜台或灶台操作。"
+		game.panel_feedback = "请走到灶台或店内备菜台前。"
 		game.show_toast(game.panel_feedback, true)
 		game.play_sfx("error")
 		return
@@ -70,6 +70,7 @@ func _start_cooking(servings: int = 1) -> void:
 	game.cooking_produce_cost = _consume_recipe(item)
 	game.cooking_extra_produce_cost = _consume_recipe(item) if servings == 2 else 0.0
 	game.cooking_item = index
+	game.cooking_room = game.room
 	game.cooking_time_scale = game.game_state.STOVE_TIME_SCALE if game.game_state.has_double_stove() else 1.0
 	game.cooking_time_total = (float(item.prep_seconds) + 4.8) * game.cooking_time_scale
 	game.cooking_time_remaining = game.cooking_time_total
@@ -95,7 +96,7 @@ func _consume_recipe(item: Dictionary) -> float:
 	return cost
 
 func _can_control_heat() -> bool:
-	return game.cooking_item >= 0 and game.kitchen_panel_visible() and game._near_prep_station()
+	return game.cooking_item >= 0 and game.room == game.cooking_room and game.kitchen_panel_visible() and game._near_prep_station()
 
 func _attempt_cooking_timing() -> void:
 	if not _can_control_heat():

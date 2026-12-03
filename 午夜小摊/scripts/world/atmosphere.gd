@@ -2,6 +2,8 @@ extends Node2D
 ## Decorative foreground only. World coordinates keep effects anchored while walking.
 ## UI remains on CanvasLayer 10; no gameplay state or save data is modified.
 const Street := preload("res://scripts/world/old_street_art.gd")
+const Home := preload("res://scripts/world/FarmhouseInterior.gd")
+const Neighborhood := preload("res://scripts/world/neighborhood.gd")
 var game: Node2D
 var clock: float = 0.0
 var _room := ""
@@ -50,8 +52,11 @@ func _market_air() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color("#16283c", 0.075))
 	var tint: Color = weather.get("tint", Color.TRANSPARENT)
 	if tint.a > 0: draw_rect(Rect2(Vector2.ZERO, size), Color(tint, tint.a * 0.55))
-	for p in [Vector2(240,132), Vector2(416,132), Vector2(592,132), Vector2(125,332), Vector2(310,332), Vector2(525,332)]:
+	for p in [Vector2(240,132), Vector2(416,132), Vector2(592,132)]:
 		_glow(p, Color("#ffcc7c"))
+	for shop: Dictionary in Neighborhood.HOUSES:
+		if shop.has("talk"):
+			_glow(shop.front.position + Vector2(7,14), Color("#ffb372"))
 	for p in [Vector2(178,119), Vector2(381,191), Vector2(416,190), Vector2(128,354)]:
 		_steam(p)
 	if not bool(weather.get("rain", false)): return
@@ -93,11 +98,13 @@ func _glow(p: Vector2, color: Color) -> void:
 		draw_rect(Rect2(p.x-w,p.y-w*0.65,w*2,w*1.3), Color(color,0.022*breath))
 
 func _home_air() -> void:
-	# Dust motes stay close to the shoji windows.
-	for i in range(9):
-		var p := Vector2(52 + i * 43 + sin(clock * 0.5 + i) * 5, 148 + fposmod(i * 7 + clock * 2, 36))
+	var size: Vector2 = game.map_size()
+	for i in range(12):
+		var x := 44 + fposmod(i * 67.0, size.x - 80.0)
+		var p := Vector2(x + sin(clock * 0.5 + i) * 3, Home.WALL_HEIGHT + fposmod(i * 7 + clock * 2, 30))
 		draw_rect(Rect2(p.round(),Vector2.ONE),Color("#fff4ce",0.38))
-	_glow(Vector2(112,212),Color("#ffb467"))
+	var fire := Home.anchor(size, "hearth") - Vector2(8, 10)
+	Street.halo(self, fire, Vector2(28, 21), Color("#e89848", 0.24 + 0.04*sin(clock*6.0)))
 
 func _interior_air() -> void:
 	for p in [Vector2(78,49), Vector2(402,49)]: _glow(p,Color("#ffd697"))

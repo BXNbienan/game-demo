@@ -2,6 +2,7 @@ extends SceneTree
 ## 验证 Area2D 信号、实际按键、Toast 生命周期和 HUD 边界。
 
 const Retro := preload("res://scripts/ui/ChineseRetroTheme.gd")
+const Neighborhood := preload("res://scripts/world/neighborhood.gd")
 
 var game: Node2D
 var director: Node2D
@@ -109,11 +110,12 @@ func run() -> void:
 	check(visible_labels().is_empty(), "Leaving a facility fades its label out")
 
 	game._begin_night_market()
-	await move_to(Vector2(395, 380))
+	var flower_door: Vector2 = Neighborhood.shop_data("flower_shop").door
+	await move_to(flower_door + Vector2(-10, 2))
 	var nearer_door := director.get_node("flower_shop")
 	var neighbor := director.get_node("flower_shop_Talk")
 	check(nearer_door.candidate() and neighbor.candidate() and visible_labels() == ["[E] 逛花铺"], "Two overlapping world areas show only the nearer door")
-	await move_to(Vector2(389, 380))
+	await move_to(flower_door + Vector2(-16, 2))
 	check(nearer_door.candidate() and neighbor.candidate() and visible_labels() == ["[E] 交谈"], "Nearest handoff hides the old label without overlap")
 	key(KEY_E)
 	check(game.room == "market" and toast.message.contains("晚风花铺"), "E acts on the displayed nearest target")
