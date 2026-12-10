@@ -21,7 +21,7 @@
 
 | 作品名称               | 引擎 / 平台 | 品类与核心玩法亮点                                                     | 试玩 / 演示链接                                                                                                         |
 |:------------------ |:------- |:------------------------------------------------------------- |:----------------------------------------------------------------------------------------------------------------- |
-| **3D/2D 维度切换解谜战斗** | Unity   | **3D / 2D 视角切换 × 解谜战斗**：在 3D 空间与 2D 平面之间自由转换，利用维度差异破解机关并完成战斗。 | [试玩 / 视频链接](https://bili2233.cn/xj941Pg)                                                                          |
+| **3D/2D 维度切换解谜战斗** | Unity   | **3D / 2D 视角切换 × 解谜战斗**：在 3D 空间与 2D 平面之间自由转换，利用维度差异破解机关并完成战斗。 | [试玩 / 视频链接](【拾光回廊游戏Demo】https://www.bilibili.com/video/BV1XcCjzZEjc?vd_source=5b09bfcdc3bb2392ca815718500d433f)   |
 | **保卫村庄**           | SeaGame | **三消 × 策略塔防**：将三消合成机制与塔防布阵、波次防守结合的混合玩法设计。                     | [在线试玩](https://static.cdn.seagames.com/web-games/games/b95b4e27-5c57-4c51-824a-6c8f2f5cde85/index.html)           |
 | **末日战车**           | SeaGame | **肉鸽割草（Roguelike）**：爽快刷怪割草循环，围绕战车构筑、技能成长与随机词条搭配展开。            | [在线试玩](https://static.cdn.seagames.com/web-games/games/930662b1-c77d-42d9-9eb6-ef9237a99c5e/index.html)           |
 | **蓝湾小船**           | SeaGame | **3D 俯视角模拟经营**：轻松治愈的海上小船经营与探索成长体验。                            | https://static.cdn.seagames.com/web-games/games/f8ce63ae-a1ae-4111-a84e-626fb3040a0e/index.html                   |
@@ -29,6 +29,7 @@
 | **唐朝gta**          | Craft   | **3Dgta类**自由剧情玩法                                              | https://craft.qq.com/playtest/6nbi6h4tvk                                                                          |
 | **古墓探索摸金**         | Craft   | **3D第一人称恐怖游戏**借助ai游戏平台制作在有怪物的古墓下面进行探索，拿回值钱的宝藏撤离带回财产           | https://craft.qq.com/game?id=iuaq677kzn                                                                           |
 | **微光**             | SeaGame | 3D第三人称闯关游戏                                                    | [SeaGames Maker](https://static.cdn.seagames.com/web-games/games/e4af119d-3810-4240-93ac-b64c151d8219/index.html) |
+| FPS线性              | UE5     | 第一人称线性剧情                                                      | 【FPS游戏Demo】https://www.bilibili.com/video/BV1utCLzHEYh?vd_source=5b09bfcdc3bb2392ca815718500d433f                 |
 
 ---
 
