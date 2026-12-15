@@ -29,7 +29,7 @@
 | **蓝湾小船**  | SeaGame | **3D 俯视角模拟经营**：轻松治愈的海上小船经营与探索成长体验。                            | https://static.cdn.seagames.com/web-games/games/f8ce63ae-a1ae-4111-a84e-626fb3040a0e/index.html                   |
 | **微光**    | SeaGame | 3D第三人称闯关游戏                                                    | [SeaGames Maker](https://static.cdn.seagames.com/web-games/games/e4af119d-3810-4240-93ac-b64c151d8219/index.html) |
 | **FPS线性** | UE5     | 第一人称线性剧情关卡                                                    | 【FPS游戏Demo】https://www.bilibili.com/video/BV1utCLzHEYh?vd_source=5b09bfcdc3bb2392ca815718500d433f                 |
-| **Fear**  | UE5     | 线性恐怖游戏关卡                                                      |                                                                                                                   |
+| **Fear**  | UE5     | 线性恐怖游戏关卡                                                      | 【线性FPS恐怖游戏fear】https://www.bilibili.com/video/BV1pCUAznEnG?vd_source=5b09bfcdc3bb2392ca815718500d433f             |
 
 ---
 
