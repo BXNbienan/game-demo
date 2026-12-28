@@ -12,24 +12,23 @@
 |:------------------- |:----------------- |:--------------------------------------------------------------------------------------- |:--- |
 | **HorrorCut（惊悚剪辑）** | Unreal Engine 5.8 | **第一人称心理恐怖 × 剪辑改命**：探索交互触发事件，遭遇死亡/中断后进入剪辑台重排镜头顺序改写因果。包含街区序章 + 庄园主章双关完整闭环、程序化材质与电影级恐怖光影。 |     |
 | **Fear**            | UE5               | 第一人称FPS恐怖解密游戏，误入神秘庄园，一路收集资源和武器逃离庄园。                                                     |     |
-| **午夜小摊**            | Godot4.7          | **模拟经营（开饭店 + 种菜备菜）**：融合农田种植备料与夜间摊位经营的双循环模拟经营 Demo。                                      |     |
-| **《星露谷物语》游戏拆解案**    | 系统拆解文档            | 深入拆解经典模拟经营游戏的循环结构、数值节奏与长线留存设计。                                                          |     |
 | **时痕拼图**            | Unity6.3          | 通过3D与2D之间来回转换通过机关打到敌人完成自我救赎                                                             |     |
 | **FPS线性**           | UE5               | 第一人称线性剧情关卡                                                                              |     |
+| **午夜小摊**            | Godot4.7          | **模拟经营（开饭店 + 种菜备菜）**：融合农田种植备料与夜间摊位经营的双循环模拟经营 Demo。                                      |     |
 
 ---
 
 ## 二、其他引擎与平台作品（在线试玩 / 演示链接）
 
-| 作品名称      | 引擎 / 平台 | 品类与核心玩法亮点                                                     | 试玩 / 演示链接                                                                                                         |
-|:--------- |:------- |:------------------------------------------------------------- |:----------------------------------------------------------------------------------------------------------------- |
-| **时痕拼图**  | Unity   | **3D / 2D 视角切换 × 解谜战斗**：在 3D 空间与 2D 平面之间自由转换，利用维度差异破解机关并完成战斗。 | [试玩 / 视频链接](【拾光回廊游戏Demo】https://www.bilibili.com/video/BV1XcCjzZEjc?vd_source=5b09bfcdc3bb2392ca815718500d433f)   |
-| **保卫村庄**  | SeaGame | **三消 × 策略塔防**：将三消合成机制与塔防布阵、波次防守结合的混合玩法设计。                     | [在线试玩](https://static.cdn.seagames.com/web-games/games/b95b4e27-5c57-4c51-824a-6c8f2f5cde85/index.html)           |
-| **末日战车**  | SeaGame | **肉鸽割草（Roguelike）**：爽快刷怪割草循环，围绕战车构筑、技能成长与随机词条搭配展开。            | [在线试玩](https://static.cdn.seagames.com/web-games/games/930662b1-c77d-42d9-9eb6-ef9237a99c5e/index.html)           |
-| **蓝湾小船**  | SeaGame | **3D 俯视角模拟经营**：轻松治愈的海上小船经营与探索成长体验。                            | https://static.cdn.seagames.com/web-games/games/f8ce63ae-a1ae-4111-a84e-626fb3040a0e/index.html                   |
-| **微光**    | SeaGame | 3D第三人称闯关游戏                                                    | [SeaGames Maker](https://static.cdn.seagames.com/web-games/games/e4af119d-3810-4240-93ac-b64c151d8219/index.html) |
-| **FPS线性** | UE5     | 第一人称线性剧情关卡                                                    | 【FPS游戏Demo】https://www.bilibili.com/video/BV1utCLzHEYh?vd_source=5b09bfcdc3bb2392ca815718500d433f                 |
-| **Fear**  | UE5     | 线性恐怖游戏关卡                                                      | 【线性FPS恐怖游戏fear】https://www.bilibili.com/video/BV1pCUAznEnG?vd_source=5b09bfcdc3bb2392ca815718500d433f             |
+| 作品名称      | 引擎 / 平台 | 品类与核心玩法亮点                                                     | 试玩 / 演示链接                                                                                                               |
+|:--------- |:------- |:------------------------------------------------------------- |:----------------------------------------------------------------------------------------------------------------------- |
+| **时痕拼图**  | Unity   | **3D / 2D 视角切换 × 解谜战斗**：在 3D 空间与 2D 平面之间自由转换，利用维度差异破解机关并完成战斗。 | [试玩 / 视频链接](【拾光回廊游戏Demo】https://www.bilibili.com/video/BV1XcCjzZEjc?vd_source=5b09bfcdc3bb2392ca815718500d433f)         |
+| **Fear**  | UE5     | 线性恐怖游戏关卡                                                      | 【线性FPS恐怖游戏fear】【《Fear》关卡策划求职Demo】https://www.bilibili.com/video/BV1yv2pz6ET8?vd_source=5b09bfcdc3bb2392ca815718500d433f |
+| **FPS线性** | UE5     | 第一人称线性剧情关卡                                                    | 【FPS游戏Demo】https://www.bilibili.com/video/BV1utCLzHEYh?vd_source=5b09bfcdc3bb2392ca815718500d433f                       |
+| **保卫村庄**  | SeaGame | **三消 × 策略塔防**：将三消合成机制与塔防布阵、波次防守结合的混合玩法设计。                     | [在线试玩](https://static.cdn.seagames.com/web-games/games/b95b4e27-5c57-4c51-824a-6c8f2f5cde85/index.html)                 |
+| **末日战车**  | SeaGame | **肉鸽割草（Roguelike）**：爽快刷怪割草循环，围绕战车构筑、技能成长与随机词条搭配展开。            | [在线试玩](https://static.cdn.seagames.com/web-games/games/930662b1-c77d-42d9-9eb6-ef9237a99c5e/index.html)                 |
+| **蓝湾小船**  | SeaGame | **3D 俯视角模拟经营**：轻松治愈的海上小船经营与探索成长体验。                            | https://static.cdn.seagames.com/web-games/games/f8ce63ae-a1ae-4111-a84e-626fb3040a0e/index.html                         |
+| **微光**    | SeaGame | 3D第三人称闯关游戏                                                    | [SeaGames Maker](https://static.cdn.seagames.com/web-games/games/e4af119d-3810-4240-93ac-b64c151d8219/index.html)       |
 
 ---
 
