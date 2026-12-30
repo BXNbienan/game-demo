@@ -10,8 +10,9 @@
 
 | 作品名称         | 引擎 / 平台 | 品类与核心玩法亮点                                                     | 试玩 / 演示链接                                                                                                         |
 |:------------ |:------- |:------------------------------------------------------------- |:----------------------------------------------------------------------------------------------------------------- |
-| **时痕拼图**     | Unity   | **3D / 2D 视角切换 × 解谜战斗**：在 3D 空间与 2D 平面之间自由转换，利用维度差异破解机关并完成战斗。 | [试玩 / 视频链接](【拾光回廊游戏Demo】https://www.bilibili.com/video/BV1XcCjzZEjc?vd_source=5b09bfcdc3bb2392ca815718500d433f)   |
 | **Fear**     | UE5     | 线性恐怖游戏关卡                                                      | 【《Fear》关卡策划求职Demo】https://www.bilibili.com/video/BV1yv2pz6ET8?vd_source=5b09bfcdc3bb2392ca815718500d433f          |
+| **青岚劫**      | UE5     | 叙事关卡                                                          | 【《青岚劫》叙事关卡Demo】https://www.bilibili.com/video/BV1id21zsE2e?vd_source=5b09bfcdc3bb2392ca815718500d433f             |
+| **时痕拼图**     | Unity   | **3D / 2D 视角切换 × 解谜战斗**：在 3D 空间与 2D 平面之间自由转换，利用维度差异破解机关并完成战斗。 | [试玩 / 视频链接](【拾光回廊游戏Demo】https://www.bilibili.com/video/BV1XcCjzZEjc?vd_source=5b09bfcdc3bb2392ca815718500d433f)   |
 | **FPS线性**    | UE5     | 第一人称线性剧情关卡                                                    | 【FPS游戏Demo】https://www.bilibili.com/video/BV1utCLzHEYh?vd_source=5b09bfcdc3bb2392ca815718500d433f                 |
 | **HorryCut** | UE5     | **第一人称心理恐怖 × 剪辑改命**                                           | 【Epicgamejam 比赛Demo】https://www.bilibili.com/video/BV1X5StzgELx?vd_source=5b09bfcdc3bb2392ca815718500d433f        |
 | **保卫村庄**     | SeaGame | **三消 × 策略塔防**：将三消合成机制与塔防布阵、波次防守结合的混合玩法设计。                     | [在线试玩](https://static.cdn.seagames.com/web-games/games/b95b4e27-5c57-4c51-824a-6c8f2f5cde85/index.html)           |
